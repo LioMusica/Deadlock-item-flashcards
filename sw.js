@@ -2,13 +2,13 @@
    1) Precaches the app shell so the app opens with no connection.
    2) Caches item icons (any host the app downloads from) the first time they are fetched,
       then serves them from the cache forever. */
-const SHELL = 'dlf-shell-v1';
+const SHELL = 'dlf-shell-v2';
 const ASSETS = 'dlf-assets-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const ASSET_HOSTS = ['assets.deadlock-api.com', 'assets-bucket.deadlock-api.com'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
